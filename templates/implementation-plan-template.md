@@ -8,7 +8,7 @@
 
 ## Baseline State
 
-<!-- Summarize Git status, relevant code, behavior, conventions, tests, and pre-existing changes found during inspection. -->
+<!-- Summarize initial Git status, including staged, unstaged, and untracked changes; relevant code, behavior, conventions, tests, and pre-existing changes found during inspection. -->
 
 ## Approach
 
@@ -31,12 +31,19 @@
 - Demonstrated need:
 - Human approval:
 
+## Technical Decisions and Approval
+
+- Decision affecting interfaces, architecture, dependencies, or business rules:
+- Existing authorization:
+- Required human approval:
+
 ## Validation
 
 - Focused checks:
 - Broader checks:
 - Manual review:
 - Omitted checks and rationale:
+- Final Git status comparison:
 
 ## Questions and Decisions
 

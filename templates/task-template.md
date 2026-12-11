@@ -37,6 +37,12 @@
 
 - 
 
+## Technical Decisions Requiring Approval
+
+- Decision:
+- Current authorization:
+- Human approval:
+
 ## Affected Areas
 
 - 
@@ -44,6 +50,17 @@
 ## Risks
 
 - 
+
+## Risk Classification and Review Disposition
+
+- Risk classification: <!-- Enter exactly one: Low, Medium, or High -->
+- Risk rationale:
+- Agent review status: <!-- Enter exactly one: Not started, In progress, Passed, Changes requested, Blocked, Not required, or Skipped -->
+- Skipped review reason:
+- Skip approving person:
+- Skip approval date:
+
+Use `Not required` only for low-risk work with no review undertaken. Use `Skipped` only for an optional or recommended review omitted with human approval. If review has started, use its actual progress or outcome.
 
 ## Validation Plan
 
@@ -58,6 +75,8 @@
 - [ ] Scope and acceptance criteria are satisfied.
 - [ ] Changes are minimal and preserve unrelated work.
 - [ ] Required validation is complete or omissions are documented.
+- [ ] Risk classification and review disposition are documented.
+- [ ] Required review is Passed, or an allowed review is explicitly Not required or Skipped with approval evidence.
 - [ ] Review findings are resolved or explicitly accepted.
 - [ ] Authorized human acceptance is recorded.
 

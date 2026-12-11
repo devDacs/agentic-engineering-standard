@@ -4,10 +4,28 @@
 
 - Change:
 - Scope:
+- Risk classification: <!-- Enter exactly one: Low, Medium, or High -->
+- Risk rationale:
+- Reviewer identity or role:
+- Reviewer independence: <!-- Confirm the reviewer is separate from the primary implementation agent. -->
+- Source and change set inspected:
+- Files modified during review: No
 
 ## Agent Review Status
 
-- Current status: <!-- Enter exactly one: Not started, In progress, Passed, Changes requested, or Blocked -->
+- Current status: <!-- Enter exactly one: Not started, In progress, Passed, Changes requested, Blocked, Not required, or Skipped -->
+
+Use `Not required` only for low-risk work with no review undertaken. Use `Skipped` only for an optional or recommended review omitted with human approval. If review has started, report its actual progress or outcome.
+
+## Skipped Review Evidence
+
+- Reason:
+- Approving person:
+- Approval date:
+
+Complete these fields when Agent Review Status is `Skipped`. Leave them blank or mark them not applicable when status is `Not required` or a review was performed.
+
+High-risk work requires Agent Review Status `Passed`. Medium-risk work may use `Passed` or an approved `Skipped` status. Low-risk work may use `Not required` or a performed review status.
 
 ## Human Acceptance Status
 
@@ -32,9 +50,15 @@ When Human Acceptance Status is `Accepted`, Authorized approver, Approval date, 
 
 ## Review Findings
 
-| Severity | Finding | Affected file and location | Evidence | Resolution |
-| --- | --- | --- | --- | --- |
-|  |  |  |  |  |
+For each finding, select exactly one classification:
+
+- **Confirmed defect:** the issue is demonstrated by evidence and violates an expected requirement or behavior.
+- **Potential risk:** the issue is not confirmed but could cause a meaningful failure or regression.
+- **Optional improvement:** a non-required enhancement that does not represent a confirmed defect or potential risk.
+
+| Classification | Severity | Finding | Affected file and location | Evidence | Resolution |
+| --- | --- | --- | --- | --- | --- |
+| <!-- Enter exactly one: Confirmed defect, Potential risk, or Optional improvement --> |  |  |  |  |  |
 
 ## Validation Evidence
 
@@ -52,4 +76,4 @@ When Human Acceptance Status is `Accepted`, Authorized approver, Approval date, 
 
 - <!-- Add remaining risks or state none. -->
 
-Agent review status does not imply human acceptance. Human acceptance requires explicit approval from an authorized person; rejected or pending acceptance must not be reported as accepted.
+Agent review status does not imply human acceptance. Human acceptance requires explicit approval from an authorized person; rejected or pending acceptance must not be reported as accepted. Passing tests do not replace source and change-set review.

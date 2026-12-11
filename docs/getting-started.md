@@ -6,6 +6,15 @@ This foundation helps a human and one or more coding agents work from a shared w
 
 Copy this directory's contents into the root of your software project. Keep [AGENTS.md](../AGENTS.md) at the repository root so compatible agents can discover it.
 
+Instruction files can be available in a repository without being loaded by an agent environment. An agent should explicitly inspect applicable instructions and report four separate facts:
+
+- Which instructions are available.
+- Which instructions the environment loaded.
+- Which instructions the agent explicitly inspected.
+- Which behavior has been demonstrated by evidence.
+
+Do not infer loading or compliance from file discovery alone.
+
 ## 2. Define a Task
 
 Copy [task-template.md](../templates/task-template.md) into your project or use it as a prompt. Describe:
@@ -13,6 +22,7 @@ Copy [task-template.md](../templates/task-template.md) into your project or use 
 - What should change.
 - How success will be measured.
 - Constraints and affected areas.
+- Technical decisions requiring approval and any existing authorization.
 - Questions that need an answer before implementation.
 
 ## 3. Ask the Agent to Inspect and Plan
@@ -21,7 +31,7 @@ For straightforward, isolated, low-risk changes, ask the agent to inspect the re
 
 Non-trivial tasks include changes involving multiple files or components, architecture, databases, APIs, dependencies, configuration, security-sensitive behavior, unclear requirements, or significant regression risk.
 
-The agent should inspect Git status, preserve pre-existing changes, read relevant code and tests, reuse project conventions, define scope and non-goals, and identify risks before making changes.
+The agent should inspect Git status, including staged, unstaged, and untracked changes, preserve pre-existing work, read relevant code and tests, reuse project conventions, define scope and non-goals, and identify risks before making changes.
 
 ## 4. Implement and Validate
 
@@ -29,11 +39,19 @@ Ask the agent to make the smallest complete change and run the project's existin
 
 If the project has no test setup, the agent should state that clearly and use available static checks or a focused manual verification where appropriate.
 
+The agent should distinguish implementation completed, validation completed, agent review completed, and human acceptance. Passing tests do not prove correctness; validation evidence must include commands actually executed and their outcomes.
+
 ## 5. Review and Approve
 
 Use [review-report-template.md](../templates/review-report-template.md) to record findings and validation evidence. A human owner should review the result and approve it before final acceptance.
 
-Implementation completed, validation completed, and human acceptance are separate states. Agent reports do not imply human acceptance.
+Classify risk from actual impact and uncertainty, not keywords alone. Low-risk work does not require independent review; medium-risk work is recommended for independent review; high-risk work requires a successful independent review before human acceptance.
+
+An independent reviewer should inspect the actual source and complete change set without modifying files during the review. Findings should select exactly one classification: confirmed defect, potential risk, or optional improvement.
+
+If an optional or recommended review is skipped, record the reason, approving person, and approval date. A skipped review is never reported as passed. If review has started, report its actual progress or outcome. High-risk work cannot be skipped or marked not required.
+
+Implementation completed, validation completed, agent review completed, and human acceptance are separate states. Agent reports or review verdicts do not imply human acceptance.
 
 ## Copilot and Codex Compatibility
 
