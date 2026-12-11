@@ -4,17 +4,19 @@
 
 - Goal:
 - In scope:
-- Out of scope:
+- Out of scope / non-goals:
 
-## Current State
+## Baseline State
 
-<!-- Summarize relevant code, behavior, conventions, and tests found during inspection. -->
+<!-- Summarize Git status, relevant code, behavior, conventions, tests, and pre-existing changes found during inspection. -->
 
 ## Approach
 
-1. 
+1. Step:
+   - Files or components:
+   - Verification after this step:
 
-## Files or Components
+## Expected Files or Components
 
 - 
 
@@ -23,12 +25,23 @@
 - Risk:
 - Mitigation:
 
+## Dependencies and Approval
+
+- Required dependency or configuration change:
+- Demonstrated need:
+- Human approval:
+
 ## Validation
 
 - Focused checks:
 - Broader checks:
 - Manual review:
+- Omitted checks and rationale:
 
 ## Questions and Decisions
 
 - 
+
+## Recovery or Rollback
+
+<!-- Describe how to reverse or recover from the change when applicable. -->

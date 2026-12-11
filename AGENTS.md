@@ -1,37 +1,51 @@
 # Agentic Engineering Guidance
 
-These instructions apply to all coding agents working in this repository. They define shared engineering behavior; project-specific instructions may add requirements but must not conflict with them.
+This is the authoritative vendor-neutral engineering policy for this repository. Project-specific instructions may add requirements but must not conflict with it.
 
 ## Workflow
 
-1. Read the task and identify acceptance criteria, constraints, and unresolved questions.
-2. Inspect the existing codebase, architecture, conventions, and tests before editing.
-3. Plan the smallest complete change. Use the implementation plan template when the task is non-trivial.
-4. Implement only what is required, reusing existing patterns and abstractions.
-5. Run focused checks first, then broader checks when appropriate.
-6. Review the diff for correctness, regressions, security, and unnecessary complexity.
-7. Report what changed, what was verified, and any remaining risks or unverified items.
+1. Define the desired outcome, acceptance criteria, scope, out-of-scope items, constraints, and unresolved questions.
+2. Inspect Git status and the relevant codebase, architecture, conventions, and tests. Identify and preserve pre-existing user changes.
+3. Classify the task. For a non-trivial task, prepare an implementation plan before modifying files.
+4. Implement the smallest complete change using existing patterns and abstractions.
+5. Run focused checks first, then broader checks when justified by risk.
+6. Review the complete diff for correctness, regressions, security, and unnecessary complexity.
+7. Report implementation, validation, and remaining risks separately. Request explicit human acceptance before final acceptance.
 
 ## Engineering Rules
 
 - Prefer minimal, focused changes over broad rewrites.
-- Avoid unnecessary dependencies and speculative abstractions.
+- Establish scope and non-goals before editing; do not perform unrelated refactoring or cleanup.
+- Never overwrite, revert, discard, or otherwise disturb unrelated or pre-existing changes.
+- Do not introduce dependencies without demonstrated need and explicit human approval.
+- Stop and request guidance when unexpected changes or significant risks invalidate the plan.
+- Avoid speculative abstractions.
 - Preserve existing behavior unless the task explicitly changes it.
 - Follow repository conventions; explain intentional deviations.
 - Test every meaningful change. Never invent, imply, or report test results that did not occur.
+- Record omitted validation checks and why they were omitted.
 - Ask for clarification when requirements are materially ambiguous or when a decision has significant impact.
 - Keep responses and artifacts concise. Include only context needed for the task.
-- Do not treat agent instructions as a substitute for tests, review, or human approval.
 
-## Safety and Completion
+## Completion Gates
 
-- Do not overwrite unrelated work or modify files outside the task's scope.
+These states are distinct:
+
+- **Implementation completed:** the agent believes the requested changes are implemented.
+- **Validation completed:** required checks were executed and their results were recorded.
+- **Human acceptance:** an authorized human explicitly reviewed and accepted the deliverables.
+
+An agent must never equate its own implementation or validation report with human acceptance. Do not claim acceptance without explicit approval.
+
+## Safety
+
+- Do not modify files outside the agreed scope.
 - Do not conceal errors, failures, or unverified behavior.
-- Do not declare completion until required checks have been run and the resulting changes have been reviewed.
+- Do not declare a completion gate until its evidence exists.
 - Human owners remain responsible for approving changes and accepting risk.
 
 ## Standards
 
-- [Engineering principles](standards/engineering-principles.md)
-- [Task management](standards/task-management-standard.md)
-- [Quality assurance](standards/quality-assurance-standard.md)
+- Load [engineering principles](standards/engineering-principles.md) for policy questions.
+- Load [task management](standards/task-management-standard.md) when planning or tracking work.
+- Load [quality assurance](standards/quality-assurance-standard.md) when validating or reviewing changes.
