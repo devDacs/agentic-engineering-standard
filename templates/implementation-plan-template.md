@@ -16,6 +16,16 @@
    - Files or components:
    - Verification after this step:
 
+## Command Side-Effect Preflight
+*Complete only when a planned command or action may change repository state, files, generated artifacts, data, services, or external systems. Keep simple, easily reversible actions concise.*
+
+- Command/action and purpose:
+- Potentially affected state and expected effects:
+- Evidence reviewed and remaining uncertainty:
+- Decision: proceed, use a safer alternative, or stop:
+
+*For persistent, destructive, security-sensitive, or external effects, provide enough evidence to assess scope, impact, reversibility, and required authorization/approval. Cross-reference the relevant Risks and Mitigations, Dependencies and Approval, Validation, and Recovery or Rollback entries instead of duplicating them. If effects or authorization are unclear, stop and request clarification.*
+
 ## Expected Files or Components
 
 - 

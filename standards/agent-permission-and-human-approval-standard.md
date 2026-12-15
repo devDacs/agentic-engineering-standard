@@ -62,6 +62,26 @@ Approval is required when:
 
 Record the approved operation and scope, approver, approval evidence, and any conditions. If approval is incomplete or ambiguous, do not proceed.
 
+## Human-Controlled Authorship and Attribution
+
+AI agents must not independently assign themselves authorship, co-authorship, contributor credit, or equivalent attribution for work they perform.
+
+Specifically, agents must not:
+
+- Add themselves as Git commit co-authors using `Co-authored-by` trailers or equivalent metadata.
+- Add their names, identities, bot accounts, or AI identities to author or contributor fields.
+- Add themselves to pull request authorship, contributor acknowledgments, release credits, documentation credits, or project attribution.
+- Modify existing authorship or attribution metadata to include themselves.
+- Claim human authorship or imply that a human performed work actually performed by an agent.
+
+Human authorization is required before adding, changing, or publishing agent attribution. Tool access, repository permissions, or task authorization do not independently grant permission to assign agent authorship.
+
+This restriction does not prevent an agent from accurately disclosing its involvement when requested or required by applicable project policy. Disclosure of AI assistance is distinct from claiming authorship or contributor credit. Reporting which agent or tool performed work, including in internal audit records, does not by itself assign authorship or contributor credit.
+
+Nothing in this rule prohibits ordinary human authorship or attribution. It does not authorize agents to change existing authorship or attribution metadata without applicable human authorization.
+
+Human-controlled authorship and attribution must be preserved across commits, pull requests, releases, and other project artifacts.
+
 ## Stop Conditions
 
 Stop and request clarification or authorization when:

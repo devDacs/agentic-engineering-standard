@@ -19,15 +19,14 @@ Use this standard when inspecting a repository, planning work, executing command
 
 ## Context Prioritization
 
-Apply this precedence when information conflicts:
+Resolve conflicts among normative sources using the applicable host and repository instruction precedence; this standard does not define a universal precedence among them. Keep normative authority distinct from factual evidence:
 
-1. Authoritative repository instructions and task requirements.
-2. Current repository evidence, including Git status and relevant source or configuration.
-3. Applicable standards, plans, and accepted decisions.
-4. Historical context from prior work or handoffs.
-5. Assumptions, summaries, and suggestions.
+- **Normative authority:** applicable governing instructions, authorized task requirements, applicable engineering standards, and explicit approved human decisions.
+- **Factual evidence:** current repository state, including Git status and diffs; source code and configuration; test results; runtime observations; and command outputs. This evidence shows what exists or occurred; it does not grant authorization, change requirements, or by itself prove compliance.
+- **Historical context:** prior work and handoffs, which may be stale or incomplete.
+- **Assumptions and suggestions:** unverified interpretations or proposed approaches.
 
-Distinguish requirements from historical context, assumptions, and suggestions. Do not allow irrelevant or stale context to influence implementation decisions. Surface conflicts or uncertainty rather than silently choosing a lower-priority source.
+If evidence appears to conflict with a requirement, report the discrepancy and seek resolution rather than treating evidence as permission. Instruction availability, loading, inspection, and demonstrated behavior are distinct; follow the repository’s applicable instructions for reporting those states.
 
 ## Context Separation and Refresh
 
@@ -70,6 +69,8 @@ Before executing a command that may create or modify files, caches, generated ar
 5. Confirm that required authorization exists before proceeding.
 
 When the command's side effects or authorization are unclear, stop and request clarification. Read-only diagnostics may proceed when safe and relevant.
+
+**Informative examples only:** depending on the tool, options, configuration, and environment, a version-control diagnostic may refresh metadata; an incremental type check may write build metadata; a build or clean script may replace or delete generated output; a test or coverage runner may write caches or reports; a seed script may alter persistent data; and a publish or deploy action may affect external systems. These examples are non-exhaustive and do not establish the effects of any particular command. Before execution, inspect the actual command, scripts, configuration, affected resources, and environment. Command-specific evidence takes precedence over these examples.
 
 ## Proportional Validation
 
