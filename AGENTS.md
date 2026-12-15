@@ -52,3 +52,7 @@ An agent must never equate its own implementation or validation report with huma
 - Load [engineering principles](standards/engineering-principles.md) for policy questions.
 - Load [task management](standards/task-management-standard.md) when planning or tracking work.
 - Load [quality assurance](standards/quality-assurance-standard.md) when validating or reviewing changes.
+- Load [context and resource efficiency](standards/context-and-resource-efficiency-standard.md) when retrieving context, planning execution, or handing off work.
+- Load [agent permission and human approval](standards/agent-permission-and-human-approval-standard.md) before consequential operations or when authorization is uncertain.
+
+Do not treat tool or platform permission as engineering authorization. Ordinary in-scope implementation changes may proceed under explicit task authorization; consequential operations require separate human approval before execution.

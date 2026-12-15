@@ -41,7 +41,22 @@ If the project has no test setup, the agent should state that clearly and use av
 
 The agent should distinguish implementation completed, validation completed, agent review completed, and human acceptance. Passing tests do not prove correctness; validation evidence must include commands actually executed and their outcomes.
 
-## 5. Review and Approve
+Use the [context and resource efficiency standard](../standards/context-and-resource-efficiency-standard.md) to retrieve relevant context, refresh evidence when state changes, preflight potentially state-changing commands, and choose proportional validation. Efficiency must not override correctness, safety, scope, or evidence quality.
+
+## 5. Authorization, Approval, and Acceptance
+
+Four concepts remain distinct:
+
+- **Tool or platform permission** grants technical capability to execute an operation.
+- **Engineering authorization** permits a particular decision or in-scope implementation change.
+- **Human approval** authorizes a consequential operation before it occurs.
+- **Human acceptance** approves completed work after implementation, validation, and required review.
+
+Explicit task authorization permits ordinary, in-scope implementation changes without repetitive approval for every file edit. It does not automatically authorize dependency changes, data or database operations, infrastructure or production configuration, external publication or communication, repository-history operations, deployment, or destructive recovery. Use the [agent permission and human approval standard](../standards/agent-permission-and-human-approval-standard.md) to determine the required authorization and approval boundary.
+
+Platform permissions, terminal access, or broad execution settings never independently grant engineering authorization or human approval. When scope, side effects, recovery, or required evidence is uncertain, stop and request clarification or approval rather than proceeding on assumptions.
+
+## 6. Review and Approve
 
 Use [review-report-template.md](../templates/review-report-template.md) to record findings and validation evidence. A human owner should review the result and approve it before final acceptance.
 
